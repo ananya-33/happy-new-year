@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" fill="none">
+  <defs>
+    <filter id="paper-grain" x="0" y="0" width="1" height="1">
+      <feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" seed="23" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="fibres" x="0" y="0" width="1" height="1">
+      <feTurbulence type="fractalNoise" baseFrequency=".045 .48" numOctaves="3" seed="7"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="cut-edge" x="-.03" y="-.03" width="1.06" height="1.06">
+      <feTurbulence type="fractalNoise" baseFrequency=".08" numOctaves="2" seed="11" result="edge"/>
+      <feDisplacementMap in="SourceGraphic" in2="edge" scale="1.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="paint-edge" x="-.04" y="-.2" width="1.08" height="1.4" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".12 .09" numOctaves="3" seed="5" result="paint"/>
+      <feDisplacementMap in="SourceGraphic" in2="paint" scale="3.1" xChannelSelector="R" yChannelSelector="G"/>
+      <feDropShadow dx=".4" dy="1.7" stdDeviation="1" flood-color="#503458" flood-opacity=".28"/>
+    </filter>
+    <filter id="foil-grain" x="0" y="0" width="1" height="1">
+      <feTurbulence type="fractalNoise" baseFrequency=".12 .21" numOctaves="3" seed="17" result="noise"/>
+      <feDiffuseLighting in="noise" surfaceScale="2.6" diffuseConstant="1.1" lighting-color="#fff" result="lit">
+        <feDistantLight azimuth="225" elevation="42"/>
+      </feDiffuseLighting>
+      <feComposite in="lit" in2="SourceAlpha" operator="in" result="texture"/>
+      <feBlend in="SourceGraphic" in2="texture" mode="multiply"/>
+    </filter>
+    <filter id="shadow" x="-.2" y="-.6" width="1.4" height="2.2">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <pattern id="little-hearts" width="35" height="27" patternUnits="userSpaceOnUse" patternTransform="rotate(-3)">
+      <rect width="35" height="27" fill="#c8addb"/>
+      <path d="M5 8C1 3 6 1 8 4C11 0 16 4 12 8L8 12Z" fill="#f3e5e9"/>
+      <path d="M22 22C18 17 23 15 25 18C28 14 33 18 29 22L25 26Z" fill="#816593"/>
+      <path d="m25 5 1 2-2 1-1-2Z" fill="#e1c96e"/>
+    </pattern>
+    <pattern id="gingham" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(2)">
+      <rect width="22" height="22" fill="#ede3f2"/>
+      <path d="M0 5.5H22M5.5 0V22" stroke="#9e7eb8" stroke-opacity=".46" stroke-width="11"/>
+      <path d="M0 5.5H22" stroke="#6b4b88" stroke-opacity=".13" stroke-width="1"/>
+    </pattern>
+    <pattern id="flower-paper" width="67" height="69" patternUnits="userSpaceOnUse" patternTransform="rotate(11)">
+      <rect width="67" height="69" fill="#72517f"/>
+      <path d="M24 28C-1 27 9 10 21 18C18-4 43 2 36 20C57 4 64 30 43 32C65 44 44 58 34 41C30 65 9 47 24 36C3 48 1 28 24 28Z" fill="#b9a2c6"/>
+      <path d="M29 27c-7-8-12-5-8 2-12 0-8 9 0 7-5 9 5 13 8 3 4 9 15 3 6-4 12-1 12-11 0-9 5-9-5-11-6 1Z" fill="#dac8df"/>
+      <circle cx="29" cy="31" r="4" fill="#e4bc62"/>
+      <path d="m54 58 6-8-1 13-7 2Z" fill="#384e46"/>
+    </pattern>
+    <pattern id="foil-facets" width="69" height="48" patternUnits="userSpaceOnUse">
+      <rect width="69" height="48" fill="#c2bcc9"/>
+      <path d="m0 0 29 6L9 22Zm29 6 40-6-14 18ZM9 22l46-4-25 23Z" fill="#eee9ec"/>
+      <path d="m0 0 9 22L0 39Zm69 0-14 18 14 30ZM9 22l21 19-30 7Z" fill="#8e8799"/>
+      <path d="m55 18 14 30-39-7Z" fill="#b2aab9"/>
+      <path d="m9 22 20-16 26 12M30 41l25-23" stroke="#fff9fc" stroke-width=".8" opacity=".8"/>
+    </pattern>
+    <linearGradient id="face-shade" x1="128" y1="330" x2="592" y2="330" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f6e5f6" stop-opacity=".16"/>
+      <stop offset=".45" stop-color="#4f2c65" stop-opacity="0"/>
+      <stop offset="1" stop-color="#3b1b50" stop-opacity=".24"/>
+    </linearGradient>
+    <radialGradient id="silver-bead" cx=".28" cy=".2" r=".8">
+      <stop stop-color="#fffdf5"/>
+      <stop offset=".22" stop-color="#c5bbc9"/>
+      <stop offset=".5" stop-color="#5a5264"/>
+      <stop offset=".7" stop-color="#e0d9e3"/>
+      <stop offset="1" stop-color="#4b4356"/>
+    </radialGradient>
+    <radialGradient id="plum-bead" cx=".3" cy=".25" r=".8">
+      <stop stop-color="#e7b6df"/>
+      <stop offset=".23" stop-color="#a05199"/>
+      <stop offset=".6" stop-color="#632c72"/>
+      <stop offset="1" stop-color="#361b43"/>
+    </radialGradient>
+    <path id="cake-face" d="M132 248L128 391C127 418 225 446 355 447C478 449 584 424 586 393L584 248C555 222 170 222 132 248Z"/>
+    <path id="cake-top" d="M132 249C130 218 231 192 357 191C478 189 584 214 585 248C585 280 485 307 359 307C233 307 133 281 132 249Z"/>
+    <path id="stand" d="m83 426 15 15C140 468 265 479 339 479L337 493C304 495 276 504 266 520C306 529 402 533 454 521C443 505 408 495 382 493L379 479C468 477 585 464 626 442L641 425C542 408 186 409 83 426Z"/>
+    <clipPath id="face-clip"><use href="#cake-face"/></clipPath>
+    <clipPath id="top-clip"><use href="#cake-top"/></clipPath>
+    <clipPath id="stand-clip"><use href="#stand"/></clipPath>
+    <g id="cream-dab">
+      <path d="M-19 4C-25-3-15-12-8-10C-7-20 8-18 12-11C24-14 30-3 21 3C27 11 11 18 4 12C-6 19-24 13-19 4Z" fill="#f3e9ee"/>
+      <path d="M-18 2C-9-8-2 9 5-3S17-7 21-4M-12 10C-8-2 6 12 14 5M-4-11C0-3 8-10 14-7" stroke="#b8a7c7" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+      <path d="M-18 0C-8-8-4 4 2-2M-8 9C-1 3 7 11 16 3M-5-12l7 3M9-9l7 1" stroke="#fffdf3" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="m-15 6 6 2m10-6 8 1m-9 8 6-2" stroke="#d4c2db" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g id="bead">
+      <path d="M-9-1C-10-12 7-14 10-3C15 7-2 15-8 6Z" fill="url(#silver-bead)" stroke="#51465d" stroke-width=".8"/>
+      <path d="m-5-6 3-2m4 0 2 2M0 5l3-1" stroke="#fff8ef" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="plum">
+      <path d="M-10-1C-10-13 9-13 10-1C14 9-6 15-10 5Z" fill="url(#plum-bead)" stroke="#48254f" stroke-width=".8"/>
+      <path d="m-5-6 3-1m1 9 2 2m4-7 1 2" stroke="#e4bddc" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="paper-flower">
+      <path d="M-4 7C-29 26-44 1-20-10C-43-24-20-45-3-23C3-50 37-36 22-13C51-17 43 19 17 12C21 40-16 40-4 7Z" fill="#8c426e" stroke="#52384e" stroke-width="1.2"/>
+      <path d="M-4 4C-28 15-29-2-12-8C-32-26-12-31-2-13C10-40 28-25 13-7C40-11 34 12 12 5C16 26-7 31-4 4Z" fill="#cf7b9b"/>
+      <path d="m-22-17 18 12-7-21M17-25 5-6l21-8M30 5 10 0l8 15M-3 27 1 7l-14 12M-30 0l22 2" stroke="#f0b1bd" stroke-width="2.5" stroke-linecap="round" opacity=".75"/>
+      <path d="M-10 0C-9-14 11-14 13 0C17 12-9 16-10 0Z" fill="#ddbc63"/>
+      <path d="m-5-5 13 1 1 12-13 1-4-7Z" fill="#3f3542"/>
+      <g fill="#e4c57c"><circle cx="-10" cy="-6" r="1.3"/><circle cx="1" cy="-12" r="1.1"/><circle cx="12" cy="-7" r="1.4"/><circle cx="15" cy="4" r="1"/><circle cx="0" cy="12" r="1.3"/></g>
+    </g>
+  </defs>
+
+  <ellipse cx="361" cy="519" rx="131" ry="10" fill="#5c416e" opacity=".12" filter="url(#shadow)"/>
+  <use href="#stand" fill="url(#foil-facets)" stroke="#493e52" stroke-width="2" stroke-linejoin="round" filter="url(#cut-edge)"/>
+  <g clip-path="url(#stand-clip)">
+    <rect x="76" y="408" width="575" height="129" fill="#ded6e1" opacity=".5" filter="url(#foil-grain)"/>
+    <path d="M96 438C205 475 495 484 628 437M274 519q93-19 172 1M343 481l-1 14 33 3-1-20" stroke="#f9f2f4" stroke-width="3" opacity=".8"/>
+    <path d="m292 516 36-9-13 12 18-11m30-13 14 22m11-12 26 12-12-13" stroke="#51445e" stroke-opacity=".5" stroke-width="2"/>
+    <path d="m112 444 15 6m14 4 27 5m350-1 22-5m13-3 15-5" stroke="#574860" stroke-width="2" opacity=".55"/>
+  </g>
+  <path d="M83 426C129 398 265 387 361 389C473 387 599 402 641 425C599 455 477 467 359 467C237 465 125 452 83 426Z" fill="#ded5e3" stroke="#4f435c" stroke-width="1.5" filter="url(#cut-edge)"/>
+  <path d="M98 426C225 464 508 469 624 426C508 445 218 450 98 426Z" fill="#5f506c" opacity=".7"/>
+  <path d="M105 425C252 455 484 455 619 426" stroke="#fff7ef" stroke-width="3"/>
+
+  <use href="#cake-face" fill="url(#little-hearts)" stroke="#6a4b7f" stroke-width="1.8" filter="url(#cut-edge)"/>
+  <g clip-path="url(#face-clip)">
+    <path d="m124 265 93-15 54 7-7 83-12 71-121-11Z" fill="url(#flower-paper)" transform="rotate(-3 190 330)"/>
+    <path d="m474 246 119 11-4 155-121-7 11-57-7-41Z" fill="url(#flower-paper)" opacity=".9"/>
+    <path d="M127 393C258 417 451 427 589 390L593 424C451 466 251 458 125 425Z" fill="url(#gingham)" filter="url(#cut-edge)"/>
+    <path d="M127 424C281 460 448 464 589 425L586 438C433 480 269 463 126 435Z" fill="#56365f"/>
+    <path d="M133 427C284 463 448 463 582 430" stroke="#b28aac" stroke-width="2.4" stroke-dasharray="4 3"/>
+    <use href="#cake-face" fill="url(#face-shade)"/>
+    <rect x="123" y="241" width="475" height="213" filter="url(#paper-grain)" opacity=".24" style="mix-blend-mode:multiply"/>
+    <rect x="123" y="241" width="475" height="213" filter="url(#fibres)" opacity=".12" style="mix-blend-mode:screen"/>
+    <path d="m282 321 31 5m57-13 21 3m-54 62 44 2m39-33 11-1" stroke="#f9eaf5" stroke-width="1.2" opacity=".28"/>
+  </g>
+
+  <use href="#cake-top" fill="#e8dbea" stroke="#a78ab4" stroke-width="1.4" filter="url(#cut-edge)"/>
+  <g clip-path="url(#top-clip)">
+    <path d="M151 244C234 191 458 205 551 240C456 220 301 211 192 244C305 221 471 249 533 267C412 247 326 236 210 263C314 247 467 271 495 282C380 261 276 285 220 272" stroke="#c5afcf" stroke-width="8" stroke-linecap="round" opacity=".65"/>
+    <path d="M161 244C273 200 472 227 536 247M206 264C294 246 408 251 496 275M269 287q88-10 155-1" stroke="#fff5ed" stroke-width="5" stroke-linecap="round" opacity=".65"/>
+    <rect x="125" y="185" width="466" height="128" filter="url(#fibres)" opacity=".2" style="mix-blend-mode:multiply"/>
+  </g>
+
+  <g filter="url(#paint-edge)">
+    <use href="#cream-dab" transform="translate(149 238) scale(.8 .75) rotate(-8)"/>
+    <use href="#cream-dab" transform="translate(182 220) scale(.9 .6) rotate(5)"/>
+    <use href="#cream-dab" transform="translate(222 206) scale(1 .55) rotate(-6)"/>
+    <use href="#cream-dab" transform="translate(267 198) scale(1 .54) rotate(9)"/>
+    <use href="#cream-dab" transform="translate(315 193) scale(1 .55) rotate(-4)"/>
+    <use href="#cream-dab" transform="translate(364 193) scale(1 .57) rotate(5)"/>
+    <use href="#cream-dab" transform="translate(414 196) scale(1 .55) rotate(-8)"/>
+    <use href="#cream-dab" transform="translate(464 202) scale(1 .6) rotate(6)"/>
+    <use href="#cream-dab" transform="translate(508 214) scale(.95 .6) rotate(-4)"/>
+    <use href="#cream-dab" transform="translate(546 227) scale(.87 .63) rotate(8)"/>
+    <use href="#cream-dab" transform="translate(570 246) scale(.78 .75) rotate(-7)"/>
+    <use href="#cream-dab" transform="translate(570 267) scale(.83 .8) rotate(4)"/>
+    <use href="#cream-dab" transform="translate(540 282) scale(.9 .75) rotate(-5)"/>
+    <use href="#cream-dab" transform="translate(499 294) scale(.95 .73) rotate(8)"/>
+    <use href="#cream-dab" transform="translate(452 302) scale(1 .77) rotate(-6)"/>
+    <use href="#cream-dab" transform="translate(404 306) scale(1 .72) rotate(5)"/>
+    <use href="#cream-dab" transform="translate(354 308) scale(1 .78) rotate(-8)"/>
+    <use href="#cream-dab" transform="translate(305 305) scale(1 .74) rotate(6)"/>
+    <use href="#cream-dab" transform="translate(255 299) scale(1 .78) rotate(-4)"/>
+    <use href="#cream-dab" transform="translate(210 289) scale(.95 .75) rotate(7)"/>
+    <use href="#cream-dab" transform="translate(172 276) scale(.9 .78) rotate(-8)"/>
+    <use href="#cream-dab" transform="translate(147 259) scale(.8 .8) rotate(6)"/>
+  </g>
+
+  <g filter="url(#cut-edge)">
+    <path d="m155 298-28-58c33 4 45 26 41 52M169 298l17-49c19 21 10 40-9 54" fill="#424e40" stroke="#283b35" stroke-width="1.2"/>
+    <path d="m158 294-24-45m39 49 12-38" stroke="#bac29a" stroke-width="1" opacity=".6"/>
+    <use href="#paper-flower" transform="translate(152 290) rotate(-14) scale(.83)"/>
+    <path d="m555 291 20-54c16 29 6 48-12 58m-12-1-30-38c-8 25 3 41 26 44" fill="#485244" stroke="#283b35" stroke-width="1.2"/>
+    <use href="#paper-flower" transform="translate(555 285) rotate(19) scale(.7)"/>
+  </g>
+
+  <g>
+    <use href="#bead" transform="translate(210 312) rotate(-12) scale(.86)"/>
+    <use href="#plum" transform="translate(235 318) rotate(8) scale(.83)"/>
+    <use href="#bead" transform="translate(260 323) rotate(-6) scale(.88)"/>
+    <use href="#bead" transform="translate(285 328) rotate(11) scale(.85)"/>
+    <use href="#plum" transform="translate(310 330) rotate(-9) scale(.86)"/>
+    <use href="#bead" transform="translate(335 332) rotate(5) scale(.88)"/>
+    <use href="#bead" transform="translate(361 333) rotate(-8) scale(.87)"/>
+    <use href="#plum" transform="translate(386 332) rotate(12) scale(.85)"/>
+    <use href="#bead" transform="translate(411 330) rotate(-4) scale(.9)"/>
+    <use href="#bead" transform="translate(437 327) rotate(8) scale(.85)"/>
+    <use href="#plum" transform="translate(462 323) rotate(-8) scale(.87)"/>
+    <use href="#bead" transform="translate(487 318) rotate(7) scale(.84)"/>
+    <use href="#bead" transform="translate(511 312) rotate(-12) scale(.86)"/>
+  </g>
+  <path d="m109 426 4-6 2 8 7 1-7 2-2 7-2-7-6-2Zm488 16 3-5 1 6 6 1-6 2-2 6-1-6-5-2Z" fill="#fffdf1" opacity=".85"/>
+</svg>

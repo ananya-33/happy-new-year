@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#faf7f8">
+    <meta name="description" content="A little celebration, one candle at a time.">
+    <title>A little celebration</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script defer src="./content.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <main aria-label="A purple celebration cake. Hover, focus, or tap a candle to reveal an accomplishment.">
+      <div class="cake-stage" id="cake-stage" role="group" aria-label="Cake with accomplishment candles">
+        <img class="cake-art" src="./cake.svg" alt="" draggable="false">
+        <div id="candles" class="candles"></div>
+      </div>
+      <div class="reason-bubble" id="reason-bubble" role="status" aria-live="polite" aria-atomic="true" hidden>
+        <h1 id="reason-title"></h1>
+        <p id="reason-description" hidden></p>
+      </div>
+      <p class="site-error" id="site-error" role="alert" hidden></p>
+      <noscript><p class="site-error">Please enable JavaScript to light the candles.</p></noscript>
+    </main>
+  </body>
+</html>
